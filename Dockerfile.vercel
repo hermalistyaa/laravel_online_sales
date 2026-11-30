@@ -18,7 +18,7 @@ RUN install-php-extensions \
  
 WORKDIR /app 
 COPY --from=vendor /app /app 
-COPY Caddyfile /etc/caddy/Caddyfile 
+COPY ./Caddyfile /etc/caddy/Caddyfile
  
 RUN mkdir -p \ 
     storage/framework/cache \ 
