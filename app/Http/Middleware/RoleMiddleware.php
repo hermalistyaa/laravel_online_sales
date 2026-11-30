@@ -8,13 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, ...$roles): Response
     {
+        $user = $request->user();
+
+        if (!$user || !in_array($user->role, $roles)) {
+            abort(403, 'This action is unauthorized.');
+        }
+
         return $next($request);
     }
 }
